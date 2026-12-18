@@ -1,0 +1,533 @@
+# Automatic chat replies.
+# Match modes:
+# EXACT      = the whole normalized message must match.
+# WORD       = a standalone word may appear anywhere in the message.
+# ANY_PHRASE = any listed phrase may appear anywhere in the message.
+# ALL_WORDS  = all listed words must be present.
+config-version: 2
+enabled: true
+
+settings:
+  default-global-cooldown-seconds: 30
+  default-player-cooldown-seconds: 60
+  default-delay-ticks: 8
+
+rules:
+  smile:
+    enabled: true
+    priority: 100
+    match-mode: EXACT
+    triggers:
+      - "🙂"
+    excludes: []
+    responses:
+      - "🙂"
+    chance-percent: 100
+    global-cooldown-seconds: 3
+    player-cooldown-seconds: 20
+    delay-ticks: 6
+
+  ziad:
+    enabled: true
+    priority: 90
+    match-mode: WORD
+    triggers:
+      - "زياد"
+    excludes: []
+    responses:
+      - "قذر🙂"
+    chance-percent: 100
+    global-cooldown-seconds: 10
+    player-cooldown-seconds: 30
+    delay-ticks: 8
+
+  qusay:
+    enabled: true
+    priority: 90
+    match-mode: WORD
+    triggers:
+      - "قصي"
+    excludes: []
+    responses:
+      - "سافل🌚"
+    chance-percent: 100
+    global-cooldown-seconds: 10
+    player-cooldown-seconds: 30
+    delay-ticks: 8
+
+  report_help:
+    enabled: true
+    priority: 84
+    match-mode: ANY_PHRASE
+    triggers:
+      - "كيف اسوي بلاغ"
+      - "كيف ابلغ عن لاعب"
+      - "كيف ابلغ"
+      - "ابي ابلغ"
+      - "ابغى ابلغ"
+    excludes: []
+    responses:
+      - "استخدم /report بدل المحكمة المفتوحة في الشات ⚖️"
+    chance-percent: 100
+    global-cooldown-seconds: 25
+    player-cooldown-seconds: 45
+    delay-ticks: 8
+
+  discord:
+    enabled: true
+    priority: 82
+    match-mode: ANY_PHRASE
+    triggers:
+      - "ديسكورد"
+      - "الديسكورد"
+      - "دسكورد"
+      - "الدسكورد"
+      - "discord"
+    excludes: []
+    responses:
+      - "حتى الديسكورد ضايع منك؟ تفضل: الرابط 🙂"
+    chance-percent: 100
+    global-cooldown-seconds: 30
+    player-cooldown-seconds: 60
+    delay-ticks: 8
+
+  how_to_start:
+    enabled: true
+    priority: 80
+    match-mode: ANY_PHRASE
+    triggers:
+      - "كيف ابدا"
+      - "كيف ابدأ"
+      - "كيف ابدء"
+      - "انا جديد كيف ابدا"
+    excludes: []
+    responses:
+      - "جرب /ok قبل ما تبدأ رحلة الضياع 🧭"
+    chance-percent: 100
+    global-cooldown-seconds: 30
+    player-cooldown-seconds: 60
+    delay-ticks: 8
+
+  open_auction:
+    enabled: true
+    priority: 79
+    match-mode: ANY_PHRASE
+    triggers:
+      - "كيف افتح المزاد"
+      - "كيف افتح ah"
+      - "وين المزاد"
+      - "كيف ادخل المزاد"
+    excludes: []
+    responses:
+      - "الأمر /ah… كانت قضية معقدة فعلًا 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 25
+    player-cooldown-seconds: 45
+    delay-ticks: 8
+
+  shop_help:
+    enabled: true
+    priority: 79
+    match-mode: ANY_PHRASE
+    triggers:
+      - "وين الشوب"
+      - "كيف افتح الشوب"
+      - "كيف ادخل الشوب"
+      - "وين shop"
+      - "كيف افتح shop"
+    excludes: []
+    responses:
+      - "اكتب /shop، لا تبحث عنه تحت البلوكات 🛒"
+    chance-percent: 100
+    global-cooldown-seconds: 25
+    player-cooldown-seconds: 45
+    delay-ticks: 8
+
+  random_teleport:
+    enabled: true
+    priority: 79
+    match-mode: ANY_PHRASE
+    triggers:
+      - "كيف اروح عشوائي"
+      - "كيف انتقل عشوائي"
+      - "كيف اسوي rtp"
+      - "كيف استخدم rtp"
+      - "وين rtp"
+    excludes: []
+    responses:
+      - "استخدم /rtp ودع السيرفر يرميك في المجهول 🗺️"
+    chance-percent: 100
+    global-cooldown-seconds: 25
+    player-cooldown-seconds: 45
+    delay-ticks: 8
+
+  where_admin:
+    enabled: true
+    priority: 76
+    match-mode: ANY_PHRASE
+    triggers:
+      - "وين الادمن"
+      - "وين المشرف"
+      - "وين الستاف"
+      - "اين الادمن"
+    excludes: []
+    responses:
+      - "الأدمن مو جني مصباح، استعمل /report 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 30
+    player-cooldown-seconds: 60
+    delay-ticks: 8
+
+  admin_reply:
+    enabled: true
+    priority: 75
+    match-mode: ANY_PHRASE
+    triggers:
+      - "ادمن رد"
+      - "يا ادمن رد"
+      - "مشرف رد"
+      - "ستاف رد"
+    excludes: []
+    responses:
+      - "اصبر، الإدارة ما تشتغل بنظام الاستدعاء الصوتي 📢"
+    chance-percent: 100
+    global-cooldown-seconds: 30
+    player-cooldown-seconds: 60
+    delay-ticks: 8
+
+  retirement:
+    enabled: true
+    priority: 60
+    match-mode: ANY_PHRASE
+    triggers:
+      - "راح اعتزل السيرفر"
+      - "راح اعتزل"
+      - "بعتزل السيرفر"
+      - "خلاص بعتزل"
+      - "بترك السيرفر"
+      - "راح اترك السيرفر"
+    excludes:
+      - "لا تعتزل"
+      - "ليش اعتزل"
+      - "فلان اعتزل"
+      - "هل اعتزل"
+      - "متى اعتزل"
+    responses:
+      - "اعتزل خلصنا 🤨"
+      - "نشوفك بكرة داخل كأن ما صار شيء 🙂"
+      - "تم فتح باب الخروج، بالتوفيق 🚪"
+      - "كل أسبوع تعتزل أكثر من مرة، شد حيلك 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 45
+    player-cooldown-seconds: 90
+    delay-ticks: 10
+
+  leaving_server:
+    enabled: true
+    priority: 59
+    match-mode: ANY_PHRASE
+    triggers:
+      - "بطلع من السيرفر"
+      - "خلاص بطلع من السيرفر"
+      - "بخرج من السيرفر"
+      - "بطلع خلاص"
+    excludes:
+      - "لا تطلع من السيرفر"
+      - "ليش طلع من السيرفر"
+    responses:
+      - "لا تنسى تقفل الباب وراك 🚪"
+    chance-percent: 100
+    global-cooldown-seconds: 40
+    player-cooldown-seconds: 75
+    delay-ticks: 10
+
+  server_dead:
+    enabled: true
+    priority: 58
+    match-mode: ANY_PHRASE
+    triggers:
+      - "السيرفر ميت"
+      - "سيرفر ميت"
+      - "السيرفر مات"
+    excludes:
+      - "السيرفر مو ميت"
+      - "السيرفر مش ميت"
+    responses:
+      - "ميت وأنت داخل تكتب فيه؟ 🤨"
+      - "ميت وأنت داخله؟ ظاهرة غريبة فعلًا 🤨"
+      - "جرب تلعب بدل فحص نبض السيرفر 🩺"
+      - "السيرفر حي، بس اللاعبين مختبئين منك 🙂"
+    chance-percent: 100
+    global-cooldown-seconds: 40
+    player-cooldown-seconds: 75
+    delay-ticks: 8
+
+  nobody_online:
+    enabled: true
+    priority: 57
+    match-mode: ANY_PHRASE
+    triggers:
+      - "ما في احد بالسيرفر"
+      - "مافي احد بالسيرفر"
+      - "ما في احد"
+      - "مافي احد"
+    excludes:
+      - "هل في احد"
+    responses:
+      - "وأنت وش محسوب؟ ديكور؟ 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 60
+    delay-ticks: 8
+
+  money_request:
+    enabled: true
+    priority: 55
+    match-mode: ANY_PHRASE
+    triggers:
+      - "عطني فلوس"
+      - "اعطني فلوس"
+      - "عطوني فلوس"
+      - "ابي فلوس"
+      - "ابغى فلوس"
+    excludes: []
+    responses:
+      - "البنك المركزي لـ Zero7evenSMP رفض طلبك 💸"
+      - "البنك المركزي رفض الطلب 💸"
+      - "قم اشتغل، السيرفر مو جمعية خيرية 🤨"
+      - "تم إرسال طلبك إلى قسم الأحلام المستحيلة 🙂"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  become_rich:
+    enabled: true
+    priority: 54
+    match-mode: ANY_PHRASE
+    triggers:
+      - "كيف اصير غني"
+      - "كيف اكون غني"
+      - "كيف اغتني"
+    excludes: []
+    responses:
+      - "اشتغل بدل ما تنتظر وصفة الثراء في الشات 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  rank_request:
+    enabled: true
+    priority: 53
+    match-mode: ANY_PHRASE
+    triggers:
+      - "ابي رتبة"
+      - "ابغى رتبة"
+      - "عطني رتبة"
+      - "اعطني رتبة"
+      - "ابي رتبه"
+      - "ابغى رتبه"
+      - "عطني رتبه"
+      - "اعطني رتبه"
+      - "ابي rank"
+    excludes: []
+    responses:
+      - "وأنا أبي إجازة، شوف المتجر 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  op_request:
+    enabled: true
+    priority: 53
+    match-mode: ANY_PHRASE
+    triggers:
+      - "عطني op"
+      - "اعطني op"
+      - "ابي op"
+      - "ابغى op"
+    excludes: []
+    responses:
+      - "أكيد، ومعها ملفات السيرفر وكلمة مرور الجهاز بعد 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  lag:
+    enabled: true
+    priority: 52
+    match-mode: ANY_PHRASE
+    triggers:
+      - "في لاق"
+      - "عندي لاق"
+      - "السيرفر لاق"
+      - "السيرفر يعلق"
+      - "فيه لاق"
+    excludes:
+      - "ما في لاق"
+      - "مافي لاق"
+      - "ما عندي لاق"
+      - "انحل اللاق"
+      - "راح اللاق"
+    responses:
+      - "يمكن السيرفر… ويمكن النت عندك يحتضر 📶"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  lost_items:
+    enabled: true
+    priority: 51
+    match-mode: ANY_PHRASE
+    triggers:
+      - "ضاعت اغراضي"
+      - "فقدت اغراضي"
+      - "راحت اغراضي"
+      - "اختفت اغراضي"
+    excludes: []
+    responses:
+      - "أغراضك قررت تبدأ حياة جديدة 😔"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  stolen:
+    enabled: true
+    priority: 51
+    match-mode: ANY_PHRASE
+    triggers:
+      - "انسرقت"
+      - "سرقوني"
+      - "انسرقت اغراضي"
+      - "واحد سرقني"
+    excludes: []
+    responses:
+      - "المحقق كونان غير متصل، استعمل /report وأحضر دليل 🕵️"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  crate_scam:
+    enabled: true
+    priority: 50
+    match-mode: ANY_PHRASE
+    triggers:
+      - "الكريت نصب"
+      - "الكريتات نصب"
+      - "الصندوق نصب"
+      - "الكريت نصاب"
+    excludes: []
+    responses:
+      - "الصندوق ما وعدك بشيء، أنت رفعت سقف توقعاتك 🎁"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  restart_time:
+    enabled: true
+    priority: 49
+    match-mode: ANY_PHRASE
+    triggers:
+      - "متى الرستارت"
+      - "متى الريستارت"
+      - "متى اعاده التشغيل"
+      - "متى اعادة التشغيل"
+    excludes: []
+    responses:
+      - "لما السيرفر يطفش منكم 🔄"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8
+
+  has_question:
+    enabled: true
+    priority: 48
+    match-mode: ANY_PHRASE
+    triggers:
+      - "عندي سؤال"
+      - "عندي سوال"
+      - "ابي اسال"
+      - "ابغى اسال"
+    excludes: []
+    responses:
+      - "طلعه من السجن واسأل 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 30
+    player-cooldown-seconds: 55
+    delay-ticks: 8
+
+  who_is_playing:
+    enabled: true
+    priority: 47
+    match-mode: ANY_PHRASE
+    triggers:
+      - "مين يلعب"
+      - "من يلعب"
+      - "في احد يلعب"
+      - "مين موجود يلعب"
+    excludes: []
+    responses:
+      - "ادخل وشوف، مو اختبار حضور 😭"
+    chance-percent: 100
+    global-cooldown-seconds: 30
+    player-cooldown-seconds: 55
+    delay-ticks: 8
+
+  back_soon:
+    enabled: true
+    priority: 46
+    match-mode: ANY_PHRASE
+    triggers:
+      - "برجع بعد شوي"
+      - "راجع بعد شوي"
+      - "برجع شوي"
+      - "بروح وبرجع"
+    excludes: []
+    responses:
+      - "أكيد بنوقف السيرفر لين ترجع 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 30
+    player-cooldown-seconds: 55
+    delay-ticks: 8
+
+  injustice:
+    enabled: true
+    priority: 45
+    match-mode: ANY_PHRASE
+    triggers:
+      - "هذا ظلم"
+      - "هاذا ظلم"
+      - "السيرفر ظلمني"
+      - "الادمن ظلمني"
+    excludes: []
+    responses:
+      - "تم تحويل القضية إلى محكمة البلوكات ⚖️"
+    chance-percent: 100
+    global-cooldown-seconds: 30
+    player-cooldown-seconds: 55
+    delay-ticks: 8
+
+  server_broken:
+    enabled: true
+    priority: 44
+    match-mode: ANY_PHRASE
+    triggers:
+      - "السيرفر خربان"
+      - "السيرفر مخرب"
+      - "السيرفر ما يشتغل"
+      - "السيرفر معطل"
+    excludes: []
+    responses:
+      - "تشخيص ممتاز يا مهندس، الآن قل لنا وش المشكلة 🤨"
+    chance-percent: 100
+    global-cooldown-seconds: 35
+    player-cooldown-seconds: 65
+    delay-ticks: 8

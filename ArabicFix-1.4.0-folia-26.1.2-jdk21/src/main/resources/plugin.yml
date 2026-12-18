@@ -1,0 +1,57 @@
+name: ArabicFix
+version: '1.4.0-folia-26.1.2-jdk21'
+main: me.Joutar0U.arabicFix.ArabicFix
+api-version: '1.21.11'
+folia-supported: true
+softdepend: [LuckPerms, floodgate]
+author: Joutar0U
+description: Arabic chat display, automatic replies, chat actions, and multi-dialect Folia-safe moderation
+commands:
+  arabicfix:
+    description: Shows information or reloads ArabicFix
+    usage: /arabicfix [reload]
+    aliases: [afix]
+  amute:
+    description: Permanently mute a player in ArabicFix chat
+    usage: /amute <player> [reason]
+  atempmute:
+    description: Temporarily mute a player in ArabicFix chat
+    usage: /atempmute <player> <duration> [reason]
+permissions:
+  arabicfix.reload:
+    description: Allows reloading ArabicFix config and feature files
+    default: op
+
+  arabicfix.chat.bypass:
+    description: Bypasses all ArabicFix chat controls and automatic moderation
+    default: op
+  arabicfix.chat.globalmute.bypass:
+    description: Bypasses ArabicFix global mute
+    default: op
+  arabicfix.chat.delay.bypass:
+    description: Bypasses ArabicFix chat delay
+    default: op
+  arabicfix.chat.repeat.bypass:
+    description: Bypasses ArabicFix anti-repeat
+    default: op
+  arabicfix.chat.link.bypass:
+    description: Bypasses ArabicFix anti-link
+    default: op
+  arabicfix.chat.mute.bypass:
+    description: Bypasses ArabicFix local player mutes
+    default: op
+  arabicfix.moderation.bypass:
+    description: Bypasses automatic bad-language moderation
+    default: op
+  arabicfix.actions.bypass:
+    description: Prevents chat words from triggering Chat Actions for this player when configured
+    default: false
+  arabicfix.command.amute:
+    description: Allows /amute
+    default: op
+  arabicfix.command.atempmute:
+    description: Allows /atempmute
+    default: op
+  arabicfix.command.aunmute:
+    description: Allows /amute remove <player>
+    default: op

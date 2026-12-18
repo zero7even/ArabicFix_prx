@@ -1,0 +1,222 @@
+# Chat Actions
+# Converts carefully matched chat messages into player commands or replies.
+#
+# action values:
+# COMMAND           = run the configured command(s) as the player.
+# REPLY             = send one random response without running a command.
+# REPLY_AND_COMMAND = send a response and run the command(s).
+#
+# match modes:
+# EXACT      = the whole normalized message must match. Recommended for commands.
+# WORD       = a standalone word may appear anywhere in the message.
+# ANY_PHRASE = any phrase may appear anywhere in the message.
+# ALL_WORDS  = all listed words must appear.
+#
+# reply-target values:
+# PLAYER = private reply to the player.
+# ALL    = public Zero7evenSMP system reply.
+config-version: 1
+enabled: true
+
+settings:
+  default-player-cooldown-seconds: 3
+  default-delay-ticks: 1
+
+  # Players with this permission are ignored by Chat Actions. It is useful for
+  # staff members who want to type the trigger words normally in chat.
+  bypass-permission: ""
+
+  cooldown-message: "&cانتظر <seconds> ثانية قبل استعمال هذا الاختصار مرة أخرى."
+  no-permission-message: "&cليس لديك صلاحية استعمال هذا الاختصار."
+  command-failed-message: "&cتعذر تنفيذ الأمر المرتبط بهذا الاختصار. يمكنك استعمال الأمر يدويًا."
+
+rules:
+  main-menu:
+    enabled: true
+    priority: 100
+    match-mode: EXACT
+    triggers:
+      - "اوكي"
+      - "أوكي"
+      - "القائمة"
+      - "المنيو"
+      - "افتح القائمة"
+      - "افتح المنيو"
+      - "ok menu"
+    excludes: []
+    action: COMMAND
+    command: "ok"
+    responses: []
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 3
+    delay-ticks: 1
+
+  shop:
+    enabled: true
+    priority: 95
+    match-mode: EXACT
+    triggers:
+      - "شوب"
+      - "الشوب"
+      - "متجر"
+      - "المتجر"
+      - "shop"
+      - "افتح الشوب"
+      - "افتح المتجر"
+    excludes: []
+    action: COMMAND
+    command: "shop"
+    responses: []
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 3
+    delay-ticks: 1
+
+  auction:
+    enabled: true
+    priority: 94
+    match-mode: EXACT
+    triggers:
+      - "مزاد"
+      - "المزاد"
+      - "اوكشن"
+      - "الأوكشن"
+      - "auction"
+      - "ah"
+      - "افتح المزاد"
+    excludes: []
+    action: COMMAND
+    command: "ah"
+    responses: []
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 3
+    delay-ticks: 1
+
+  random-teleport:
+    enabled: true
+    priority: 93
+    match-mode: EXACT
+    triggers:
+      - "rtp"
+      - "عشوائي"
+      - "انتقال عشوائي"
+      - "روح عشوائي"
+      - "افتح rtp"
+    excludes: []
+    action: COMMAND
+    command: "rtp"
+    responses: []
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 5
+    delay-ticks: 1
+
+  crates:
+    enabled: true
+    priority: 92
+    match-mode: EXACT
+    triggers:
+      - "كريتات"
+      - "الكريتات"
+      - "كريت"
+      - "صناديق"
+      - "الصناديق"
+      - "crates"
+      - "carets"
+      - "افتح الكريتات"
+    excludes: []
+    action: COMMAND
+    command: "carets"
+    responses: []
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 3
+    delay-ticks: 1
+
+  stats:
+    enabled: true
+    priority: 91
+    match-mode: EXACT
+    triggers:
+      - "احصائيات"
+      - "إحصائيات"
+      - "الاحصائيات"
+      - "ستاتس"
+      - "stats"
+      - "افتح الاحصائيات"
+    excludes: []
+    action: COMMAND
+    command: "stats"
+    responses: []
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 3
+    delay-ticks: 1
+
+  afk:
+    enabled: true
+    priority: 90
+    match-mode: EXACT
+    triggers:
+      - "افك"
+      - "afk"
+      - "روح افك"
+      - "ادخل افك"
+    excludes: []
+    action: COMMAND
+    command: "afk"
+    responses: []
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 5
+    delay-ticks: 1
+
+  commands-menu:
+    enabled: true
+    priority: 89
+    match-mode: EXACT
+    triggers:
+      - "اوامر"
+      - "الأوامر"
+      - "الاوامر"
+      - "commands"
+      - "قائمة الاوامر"
+    excludes: []
+    action: REPLY_AND_COMMAND
+    command: "ok"
+    responses:
+      - "&7فتحت لك القائمة الرئيسية، اختصر علينا رحلة البحث 🙂"
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 4
+    delay-ticks: 1
+
+  report-help:
+    enabled: true
+    priority: 88
+    match-mode: EXACT
+    triggers:
+      - "بلاغ"
+      - "ابلاغ"
+      - "report"
+      - "كيف ابلغ"
+    excludes: []
+    action: REPLY
+    commands: []
+    responses:
+      - "&eاستعمل &f/report <player> <reason> &eوأحضر دليلك، المحكمة ما تقبل كلامًا مرسلًا 🤨"
+    reply-target: PLAYER
+    cancel-chat-message: true
+    permission: ""
+    player-cooldown-seconds: 4
+    delay-ticks: 1

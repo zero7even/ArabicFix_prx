@@ -1,0 +1,64 @@
+# ArabicFix configuration — JDK 21 plugin build, compatible with Folia 26.1.2 runtime
+# Chat placeholders:
+# <prefix>  - Sender prefix from LuckPerms if available
+# <player>  - Sender display name
+# <message> - Chat message
+chat-format: "<prefix><player> &8→ &f<message>"
+
+# Prefix used by automatic server replies and moderation announcements.
+system-message-prefix: "&6&lZero7evenSMP &8: &f"
+
+# Arabic fix target:
+# BEDROCK_ONLY = reshape Arabic only for Floodgate/Bedrock recipients. Recommended with Geyser.
+# ALL          = reshape Arabic for everyone.
+# NONE         = do not reshape Arabic, only handle/broadcast chat.
+fix-mode: BEDROCK_ONLY
+
+# Use LuckPerms prefix if LuckPerms is installed and loaded.
+use-luckperms-prefix: true
+
+# Cross-server chat bridge (network-wide chat).
+# Requires the companion "ArabicFixBridge" Velocity plugin installed on the proxy.
+# When enabled, every chat message that passes local moderation/controls is
+# also relayed to the proxy so players on OTHER backend servers see it with
+# this server's tag next to the player's name. Players on THIS server keep
+# seeing the plain local chat-format above, with no tag.
+network:
+  enabled: false
+  # Unique name for this backend server, must match the name Velocity uses
+  # for it in velocity.toml AND must be unique across the whole network
+  # (e.g. "PVP" on the pvp server, "SMP" on the smp server).
+  server-name: "server"
+  # Plugin messaging channel shared with ArabicFixBridge. Must match on
+  # every backend server and in ArabicFixBridge's config on the proxy.
+  channel: "arabicfix:chat"
+
+messages:
+  no-permission: '&cNo permission.'
+
+chat-controls:
+  enabled: true
+
+  global-mute:
+    enabled: false
+    message: '&cChat is currently muted.'
+
+  delay:
+    enabled: true
+    seconds: 3
+    message: '&cPlease wait %seconds%s before chatting again.'
+
+  anti-repeat:
+    enabled: true
+    message: '&cYou cannot repeat the same message!'
+
+  local-mute:
+    muted-message: '&cYou are muted. Reason: &f%reason%'
+    temp-muted-message: '&cYou are muted for &f%time%&c. Reason: &f%reason%'
+
+  anti-link:
+    enabled: true
+    allowed:
+      - google.com
+      - youtube.com
+    message: '&cLinks are not allowed in chat!'

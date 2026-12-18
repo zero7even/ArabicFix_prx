@@ -1,0 +1,717 @@
+# Multilingual and multi-dialect automatic chat moderation.
+# Dialect packs are ordered by priority before the general Arabic/Arabizi fallbacks.
+# A violating message is blocked, the mute is applied immediately in memory,
+# and SQLite is updated on the dedicated database thread.
+# Edit or disable any group independently.
+config-version: 3
+enabled: true
+bad-language:
+  enabled: true
+  bypass-permission: arabicfix.moderation.bypass
+  log-matched-phrase: false
+  defaults:
+    block-message: true
+    mute-duration: 5m
+    public-response:
+      enabled: true
+      delay-ticks: 6
+  groups:
+    algerian-arabic:
+      enabled: true
+      priority: 300
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - يا <player>، الهضرة هذي ما تمشيش هنا 🤨 ميوت <duration>.
+        - روح برّد راسك <duration> وارجع تهدر مليح 🙂
+        - الفلتر يفهم الدارجة يا <player>، ميوت <duration>.
+        - الشات ماشي بلاصة للسب، خذ <duration> واهدأ 🧹
+        - هذي ماشي هدرة ناس ملاح يا <player>، ميوت <duration>.
+        - خلي القاموس هذا برا السيرفر، ميوت <duration> 🤨
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - نيك يماك
+      - نيك يمك
+      - كس يماك
+      - كس يمك
+      - نيك روحك
+      - روح تنيك
+      - سير تنيك
+      - روح تقود
+      - سير تقود
+      - يا مقود
+      - يا طحان
+      - يا حابس
+      - يا مهبول
+      - يا بهلول
+      - ولد القحبة
+      - يا زامل
+      - روح للقحبة
+      - زبي عليك
+      - طيزي عليك
+      - لحس زبي
+      - مص زبي
+      excludes: []
+    algerian-arabizi:
+      enabled: true
+      priority: 295
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - يا <player>، الـArabizi ما خبّاش السب 🤨 ميوت <duration>.
+        - الأرقام ما عاونتكش، خذ <duration> واهدأ 🙂
+        - الفلتر فهم الدارجة المكتوبة يا <player>، ميوت <duration>.
+        - روح برّد راسك <duration> وارجع تهدر باحترام.
+        - التشفير التعبان ما فاتش الفلتر 🤨 ميوت <duration>.
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - nik yemak
+      - nik ymak
+      - nik yemek
+      - kos yemak
+      - koss yemak
+      - kes yemak
+      - nik rohek
+      - nik ro7ek
+      - nik rouhek
+      - rou7 tnik
+      - roh tnik
+      - sir tnik
+      - rou7 t9awed
+      - roh t9awed
+      - sir t9awed
+      - t9awed
+      - ya ma9wad
+      - ya ta7an
+      - ya 7abes
+      - ya mahboul
+      - ya behloul
+      - weld l9ahba
+      - weld el 9ahba
+      - ya zamel
+      - rou7 lel 9ahba
+      - zebi 3lik
+      - tezi 3lik
+      - tizi 3lik
+      - lahas zebi
+      - mos zebi
+      excludes: []
+    moroccan-arabic:
+      enabled: true
+      priority: 280
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - هضر باحترام يا <player>، ميوت <duration> 🤨
+        - سير برد راسك <duration> ورجع تهضر مزيان 🙂
+        - الدارجة مفهومة، والسب مرفوض يا <player>.
+        - الشات ماشي زبالة، ميوت <duration> 🧹
+        - خلي الهضرة الخايبة برا السيرفر، ميوت <duration>.
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - نيك مك
+      - كس مك
+      - سير تقود
+      - سير تنيك
+      - ولد لقحبة
+      - مك القحبة
+      - يا مكلخ
+      - يا حلوف
+      - يا مقود
+      - يا قواد
+      - يا زامل
+      - سير كل خرا
+      - زبي عليك
+      - طيزي عليك
+      excludes: []
+    moroccan-arabizi:
+      enabled: true
+      priority: 275
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - Hder b ihtiram, <player> 🤨 mute <duration>.
+        - Sir berrd rask <duration> w rje3 thder mzyan 🙂
+        - Darija mafhouma, w seb mamnou3. Mute <duration>.
+        - L chat machi zebala ya <player> 🧹
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - nik mok
+      - kos mok
+      - sir t9awed
+      - sir t9awad
+      - sir tnik
+      - weld l9ahba
+      - weld l7ram
+      - mok l9ahba
+      - ya mklkh
+      - ya meklekh
+      - ya 7louf
+      - ya ma9wad
+      - ya 9awad
+      - ya zamel
+      - sir kol khra
+      - zbi 3lik
+      - zebi 3lik
+      - tizi 3lik
+      - mos zbi
+      excludes: []
+    tunisian-arabic:
+      enabled: true
+      priority: 260
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - احكي باحترام يا <player>، ميوت <duration> 🤨
+        - خوذ <duration> برّد أعصابك وارجع احكي مليح 🙂
+        - الفلتر يفهم التونسي زادة يا <player>.
+        - الكلام هذا ما يتعداش هنا، ميوت <duration>.
+        - الشات موش بلاصة للسب، خذ <duration> واهدأ.
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - برا نيك
+      - برا تنيك
+      - برا تقود
+      - نيك امك
+      - نيك يمك
+      - ولد القحبة
+      - يا ميبون
+      - يا منيك
+      - يا منيوك
+      - يا زامل
+      - برا كل خرا
+      - زبي فيك
+      - زبي عليك
+      - طيزي عليك
+      - مص زبي
+      excludes: []
+    tunisian-arabizi:
+      enabled: true
+      priority: 255
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - E7ki b i7tiram ya <player> 🤨 mute <duration>.
+        - Khoudh <duration> berrd a3sabek w ارجع باحترام 🙂
+        - El filtre يفهم التونسي زادة، ميوت <duration>.
+        - El chat mouch بلاصة للسب يا <player>.
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - barra nayek
+      - barra nik
+      - barra tnik
+      - barra t9awed
+      - nik ommek
+      - nik omk
+      - nik ymek
+      - weld el 9ahba
+      - ya manyek
+      - ya mnayek
+      - ya manyouk
+      - ya miboun
+      - ya zamel
+      - barra kol khra
+      - zebi fik
+      - zebi 3lik
+      - mos zebi
+      excludes: []
+    egyptian-arabic:
+      enabled: true
+      priority: 240
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - خلي كلامك نضيف يا <player> 🤨 ميوت <duration>.
+        - خد <duration> اهدى وارجع اتكلم باحترام 🙂
+        - الشتيمة اتمسحت، والمايك اتقفل <duration> 🎙️
+        - يا <player>، الشات مش خناقة شارع. ميوت <duration>.
+        - جرّب قاموس أهدى بعد <duration> 🤨
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - يا ابن المتناكة
+      - ابن المتناكة
+      - يا متناك
+      - يا معرص
+      - يا ابن الوسخة
+      - ابن الوسخة
+      - روح اتناك
+      - روح تنيك
+      - يا ابن الجزمة
+      - كسمك
+      - كسم امك
+      - كس امك
+      - كس اختك
+      - يا خول
+      - يا عرص
+      - يا ابن الكلب
+      - يا شرموط
+      - يا شرموطة
+      - يا منيوك
+      - مص زبي
+      - زبي عليك
+      excludes: []
+    levantine-arabic:
+      enabled: true
+      priority: 220
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - احكي باحترام يا <player>، ميوت <duration> 🤨
+        - خدلك <duration> تهدى وترجع تحكي عدل 🙂
+        - الرسالة انحذفت، والشتيمة ما إلها محل هون.
+        - الشات مو ساحة خناقة يا <player>، ميوت <duration>.
+        - رجّع قاموسك مؤدب بعد <duration>.
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - يا ابن الشرموطة
+      - ابن الشرموطة
+      - يا ابن القحبة
+      - ابن القحبة
+      - انقلع من هون
+      - روح انقلع
+      - يا واطي
+      - يا قليل الادب
+      - يا ابن الحرام
+      - يا عرص
+      - يا قواد
+      - يا منيك
+      - يا منيوك
+      - كل خرا
+      - مص زبي
+      excludes: []
+    gulf-arabic:
+      enabled: true
+      priority: 200
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - احترم نفسك يا <player>، ميوت <duration> 🤨
+        - خذ <duration> واهدأ ثم ارجع تكلم بأدب 🙂
+        - الكلام هذا ما له مكان هنا، ميوت <duration>.
+        - الشات مو مجلس سب يا <player> 🧹
+        - تم حذف الرسالة وإعطاؤك <duration> تهدأ.
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - انقلع بس
+      - كل زق
+      - روح كل زق
+      - يا زق
+      - يا وصخ
+      - يا قليل الادب
+      - يا ولد الكلب
+      - يا تيس
+      - يا سافل
+      - يا واطي
+      - يا حقير
+      - يا ابن الحرام
+      - يا شرموط
+      - يا شرموطة
+      excludes: []
+    iraqi-arabic:
+      enabled: true
+      priority: 180
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - احچي باحترام يا <player>، ميوت <duration> 🤨
+        - خذلك <duration> هدّي أعصابك وارجع احچي عدل 🙂
+        - الرسالة انمسحت، والسب ما يمشي هنا.
+        - الشات مو مكان للسب يا <player>، ميوت <duration>.
+        - روح ارتاح <duration> ورجّع قاموسك مرتب.
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - يا ابن القندرة
+      - ابن القندرة
+      - يا ابن الكحبة
+      - ابن الكحبة
+      - يا مطي
+      - يا زمال
+      - روح انجب
+      - انجب بس
+      - يا خرا
+      - يا زبالة
+      - يا ابن الكلب
+      - يا شرموط
+      - يا شرموطة
+      - يا منيوك
+      - كس امك
+      - زبي عليك
+      excludes: []
+    sudanese-arabic:
+      enabled: true
+      priority: 150
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - اتكلم عديل يا <player>، ميوت <duration> 🤨
+        - أقعد <duration> هدّي نفسك وارجع باحترام 🙂
+        - الكلام ده ما بنمشي هنا يا <player>.
+        - الرسالة اتحذفت، والميوت <duration>.
+        - الشات ما محل إساءة، اتكلم عديل.
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - يا ود الكلب
+      - يا ود الحرام
+      - يا وسخان
+      - امشي كل خرا
+      - يا بهيمة
+      - يا زبالة
+      - يا سافل
+      - يا حقير
+      - يا منيوك
+      excludes: []
+    arabic:
+      enabled: true
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - احترم نفسك يا <player> 🤨 ميوت <duration>.
+        - الكلام هذا خليه عندك يا <player> 🙂 ميوت <duration>.
+        - الشات مو مكب نفايات يا <player>، خذ <duration> واهدأ 🧹
+        - تم إيقاف قاموس الشتائم عندك يا <player> لمدة <duration> 📕
+        - خذ <duration> تهدي أعصابك وترجع تحكي باحترام 🙂
+        - الرسالة راحت للحذف، وأنت رحت ميوت <duration> 🤨
+        - Zero7evenSMP مو مكان للسب يا <player>، ميوت <duration>.
+        - 'واضح تحتاج استراحة من الكيبورد: <duration> ⌨️'
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - كس امك
+      - كس اختك
+      - نيك امك
+      - نيك اختك
+      - نيك روحك
+      - روح تنيك
+      - ابن القحبة
+      - ولد القحبة
+      - ابن الشرموطة
+      - يا قحبة
+      - يا شرموط
+      - يا شرموطة
+      - يا منيوك
+      - يا خول
+      - يا زامل
+      - يا عرص
+      - يا قواد
+      - يا كلب
+      - يا ابن الكلب
+      - يا حمار
+      - يا حيوان
+      - يا وسخ
+      - يا قذر
+      - يا نجس
+      - يا تافه
+      - يا غبي
+      - يا متخلف
+      - روح تقود
+      - سير تقود
+      - روح للقحبة
+      - زبي عليك
+      - طيزي عليك
+      - لحس زبي
+      - مص زبي
+      - كل زق
+      - اكل خرا
+      - روح كل خرا
+      - قحبة
+      - شرموطة
+      - شرموط
+      - منيوك
+      - عرص
+      - قواد
+      - يا ولد الكلب
+      - يا ابن الحرام
+      - يا ولد الحرام
+      - يا بغل
+      - يا تيس
+      - يا بهيم
+      - يا بهيمة
+      - يا زبالة
+      - يا سافل
+      - يا واطي
+      - يا حقير
+      - يا قليل الادب
+      - يا رخيس
+      - يا حابس
+      - يا مهبول
+      - يا بهلول
+      - انقلع
+      - روح انقلع
+      - روح كل زق
+      - يا زق
+      - يا ابن الجزمة
+      - يا ابن القندرة
+      - يا مطي
+      - يا معرص
+      - يا وصخ
+      - يا وسخان
+      - يا خرا
+      - يا ميبون
+      excludes: []
+      priority: 100
+    arabizi:
+      enabled: true
+      language: ar
+      normalization: DEFAULT
+      reason: كلام غير محترم في الشات
+      public-response:
+        responses:
+        - احترم نفسك يا <player> 🤨 ميوت <duration>.
+        - الـArabizi ما خبّى الشتيمة يا <player> 🙂 ميوت <duration>.
+        - فصل الحروف والأرقام ما نفع، خذ <duration> واهدأ.
+        - تم فهم الرسالة رغم التشفير التعبان 🤨 ميوت <duration>.
+        - اكتب باحترام بدل قاموس الأرقام، ميوت <duration>.
+        - الفلتر يفهم Arabizi أيضًا يا <player> 🙂
+      private-messages:
+      - '&cتم منع رسالتك بسبب الكلام غير المحترم.'
+      - '&cحصلت على ميوت شات لمدة &f<duration>&c.'
+      - '&7السبب: <reason>'
+      phrases:
+      - kos omk
+      - koss omk
+      - kes omk
+      - kos mok
+      - nik omk
+      - nik mok
+      - nik yemak
+      - nik ymak
+      - nik rohek
+      - nik ro7ek
+      - nik rouhek
+      - weld l9ahba
+      - weld el 9ahba
+      - ibn l9ahba
+      - ibn el 9ahba
+      - 9ahba
+      - qahba
+      - kahba
+      - charmouta
+      - sharmouta
+      - charmout
+      - manyouk
+      - manyak
+      - khawal
+      - zamel
+      - ya kelb
+      - ya kalb
+      - ya hmar
+      - ya 7mar
+      - ya hayawan
+      - ya waskh
+      - ya 3ars
+      - rou7 t9awed
+      - roh t9awed
+      - sir t9awed
+      - t9awed
+      - zebi 3lik
+      - tezi 3lik
+      - tizi 3lik
+      - mos zebi
+      - lahas zebi
+      - kol khra
+      - akol khra
+      - rou7 kol khra
+      - ya ibn kelb
+      - ya weld kelb
+      - ya weld lkelb
+      - ya ibn l7ram
+      - ya weld l7ram
+      - ya bghal
+      - ya tis
+      - ya bhim
+      - ya zebala
+      - ya zebla
+      - ya safel
+      - ya wati
+      - ya 7a9ir
+      - ya 9lil ladab
+      - ya rkhis
+      - ya 7abes
+      - ya mahboul
+      - ya behloul
+      - rou7 en9ala3
+      - roh en9ala3
+      - kol ze9
+      - rou7 kol ze9
+      - ya ze9
+      - ya ma3aras
+      - ya khra
+      excludes: []
+      priority: 90
+    french:
+      enabled: true
+      language: fr
+      normalization: LATIN_LEET
+      reason: langage irrespectueux dans le chat
+      public-response:
+        responses:
+        - Surveille ton langage, <player> 🤨 Mute de <duration>.
+        - Le chat n'est pas une poubelle, <player>. Mute de <duration> 🧹
+        - Respire un peu et reviens avec du respect dans <duration> 🙂
+        - Message supprimé, micro coupé pour <duration> 🎙️
+        - Les insultes ne donnent aucun bonus ici, <player>. Mute de <duration>.
+        - Prends <duration> pour trouver un vocabulaire plus propre 🤨
+        - Zero7evenSMP demande un minimum de respect. Mute de <duration>.
+      private-messages:
+      - '&cTon message a été bloqué pour langage irrespectueux.'
+      - '&cTu es mute pendant &f<duration>&c.'
+      - '&7Raison : <reason>'
+      phrases:
+      - fils de pute
+      - sale pute
+      - espece de pute
+      - va te faire foutre
+      - ferme ta gueule
+      - ta gueule
+      - nique ta mere
+      - va niquer ta mere
+      - ntm
+      - connard
+      - connasse
+      - encule
+      - batard
+      - salope
+      - salaud
+      - trou du cul
+      - tete de con
+      - pauvre con
+      - gros con
+      - sale con
+      - abruti
+      - debile
+      - merdeux
+      - merdeuse
+      - suce ma bite
+      - mange mes couilles
+      - casse toi connard
+      - sale pedé
+      - pede
+      excludes: []
+      priority: 80
+    english:
+      enabled: true
+      language: en
+      normalization: LATIN_LEET
+      reason: disrespectful language in chat
+      public-response:
+        responses:
+        - Watch your language, <player> 🤨 Muted for <duration>.
+        - The chat is not your trash can, <player>. Muted for <duration> 🧹
+        - Take <duration> to cool down and come back respectfully 🙂
+        - Message deleted; keyboard privileges paused for <duration> ⌨️
+        - Insults do not earn rewards here, <player>. Muted for <duration>.
+        - Try a better vocabulary after your <duration> break 🤨
+        - Zero7evenSMP requires basic respect. Muted for <duration>.
+      private-messages:
+      - '&cYour message was blocked for disrespectful language.'
+      - '&cYou have been muted for &f<duration>&c.'
+      - '&7Reason: <reason>'
+      phrases:
+      - fuck you
+      - f4ck you
+      - fuk you
+      - fuq you
+      - go fuck yourself
+      - fuck off
+      - f4ck off
+      - shut the fuck up
+      - motherfucker
+      - son of a bitch
+      - piece of shit
+      - eat shit
+      - shithead
+      - asshole
+      - dickhead
+      - dumbass
+      - jackass
+      - kiss my ass
+      - suck my dick
+      - cock sucker
+      - cocksucker
+      - stfu
+      - bitch
+      - bastard
+      - cunt
+      - prick
+      - you retard
+      - fucking retard
+      - moron
+      - whore
+      - slut
+      - wanker
+      - twat
+      - douchebag
+      - scumbag
+      - dipshit
+      - bullshit
+      - you are trash
+      - youre trash
+      - you are stupid
+      - youre stupid
+      - fucking idiot
+      - fucking moron
+      excludes:
+      - bastard sword
+      - en retard
+      - du retard
+      - avec retard
+      priority: 70
